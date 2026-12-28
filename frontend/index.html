@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Uptime & API Monitor</title>
+        <link rel="stylesheet" href="style.css"/>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <main class="container">
+            <h1>Uptime & API Monitoring Dashboard</h1>
+	    <div id="alert-banner" class="alert-banner hidden">
+	      <span id="alert-text"></span>
+	      <button id="toggle-sound" type="button">Suara: ON</button>
+	    </div>
+
+            <form id="monitor-form" class="card form-row">
+                <input type="text" id="name" placeholder="Nama (mis. Example)" required />
+                <input type="url" id="url" placeholder="https://exam.com" required />
+                <button type="submit">Tambah Monitor</button>
+            </form>
+            <section class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>URL</th>
+                            <th>Status</th>
+                            <th>Latency</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monitors-body">
+                        <tr><td colspan="5">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+	<div id="historyModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">Riwayat Monitor</h3>
+      <button id="closeModalBtn" class="btn-close">×</button>
+    </div>
+    <div class="chart-container">
+      <canvas id="latencyChart"></canvas>
+    </div>
+    <div class="history-table-wrapper">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Status</th>
+            <th>Code</th>
+            <th>Latency</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+        <script src="dist/app.js"></script>
+    </body>
+</html>

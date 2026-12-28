@@ -1,0 +1,4 @@
+frontend/dist/
+backup_uptime.sql
+*.tar.gz
+.env
